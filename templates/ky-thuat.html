@@ -1,0 +1,150 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thủy sản Việt Hà | Kỹ thuật</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    .technique-page .catalog-pagination {
+      width: 100%;
+      display: flex !important;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 32px auto 0;
+    }
+    .technique-page .catalog-pagination a,
+    .technique-page .catalog-pagination span {
+      box-sizing: border-box !important;
+      width: 44px !important;
+      min-width: 44px !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      display: inline-flex !important;
+      flex: 0 0 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #cddde1;
+      border-radius: 50% !important;
+      background: #ffffff;
+      color: #123b55;
+      font-weight: 700;
+      line-height: 44px;
+      text-align: center;
+      text-decoration: none;
+    }
+    .technique-page .catalog-pagination [aria-current="page"] {
+      border: 2px solid #16727a;
+      background: #16727a;
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(22, 114, 122, 0.24);
+    }
+  </style>
+</head>
+<body class="technique-page">
+  <header class="site-header">
+    <a class="brand" href="{% url 'catalog:trang_chu' %}" aria-label="Thủy sản Việt Hà - Trang chủ">
+      <img class="brand-logo" src="{% static 'images/logo-viet-ha.png' %}" alt="">
+      <span class="brand-name">Thủy sản Việt Hà</span>
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Mở menu" aria-controls="mobile-site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="mobile-site-nav" aria-label="Điều hướng chính">
+      <a href="{% url 'catalog:trang_chu' %}">Trang chủ</a>
+      <a href="{% url 'catalog:gioi_thieu' %}">Giới thiệu</a>
+      <a href="{% url 'catalog:danh_sach_san_pham' %}">Sản phẩm</a>
+      <div class="site-nav__dropdown">
+        <a href="{% url 'catalog:ky_thuat' %}" aria-current="page" aria-haspopup="true" aria-expanded="false">Kỹ thuật <span aria-hidden="true">▾</span></a>
+        <div class="site-nav__menu" role="menu">
+          <a href="{% url 'catalog:ky_thuat' %}" role="menuitem">Tất cả bài viết</a>
+          {% for danh_muc in danh_muc_ky_thuat %}
+            <a href="{% url 'catalog:ky_thuat' %}?danh_muc={{ danh_muc|urlencode }}" role="menuitem">{{ danh_muc }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{% url 'catalog:lien_he' %}">Liên hệ</a>
+    </nav>
+  </header>
+
+  <section class="page-banner" aria-labelledby="technique-page-title"{% if cau_hinh_cua_hang.anh_bia_trang_noi_dung %} style="background-image: linear-gradient(105deg, rgba(8, 48, 61, 0.82), rgba(8, 48, 61, 0.48)), url('{{ cau_hinh_cua_hang.anh_bia_trang_noi_dung.url }}');"{% endif %}>
+    <h1 id="technique-page-title">Kỹ thuật</h1>
+  </section>
+
+  <main class="technique-page__main">
+    <div class="technique-page__heading">
+      <p class="technique-page__intro">Kiến thức và kinh nghiệm thực tế dành cho ao nuôi.</p>
+    </div>
+
+    <div class="technique-page__search-wrap">
+      <label class="technique-page__sr-only" for="article-search">Tìm bài viết kỹ thuật</label>
+      <input
+        class="technique-page__search"
+        id="article-search"
+        type="search"
+        placeholder="Tìm theo tên bài viết hoặc danh mục..."
+        autocomplete="off"
+        data-catalog-search
+        data-search-grid="article-grid"
+        data-search-results="article-result-count"
+        data-search-empty="article-empty"
+        data-search-label="bài viết"
+      >
+    </div>
+    <p class="technique-page__result-count" id="article-result-count" aria-live="polite">
+      {% if page_obj.paginator.count %}
+        Đang hiển thị {{ page_obj.start_index }}–{{ page_obj.end_index }} trong tổng số {{ page_obj.paginator.count }} bài viết.
+      {% else %}
+        Đang hiển thị 0 bài viết.
+      {% endif %}
+    </p>
+
+    <section class="technique-page__grid" id="article-grid" aria-label="Danh sách bài viết kỹ thuật">
+      {% for bai_viet in bai_viet %}
+        <article class="technique-page__card" data-search="{{ bai_viet.tieu_de }} {{ bai_viet.danh_muc }}">
+          <a class="technique-page__image" href="{% url 'catalog:chi_tiet_ky_thuat' bai_viet.slug %}" aria-label="Đọc bài {{ bai_viet.tieu_de }}">
+            {% if bai_viet.anh_bia %}
+              <img src="{{ bai_viet.anh_bia.url }}" alt="Ảnh bìa bài viết {{ bai_viet.tieu_de }}">
+            {% else %}
+              <img src="{% static 'images/bai-viet-placeholder.svg' %}" alt="Ảnh bài viết {{ bai_viet.tieu_de }} đang cập nhật">
+            {% endif %}
+          </a>
+          <div class="technique-page__card-body">
+            <p class="technique-page__category">{{ bai_viet.danh_muc }}</p>
+            <h2><a href="{% url 'catalog:chi_tiet_ky_thuat' bai_viet.slug %}">{{ bai_viet.tieu_de }}</a></h2>
+            {% if bai_viet.ngay_dang %}<p class="technique-page__date">Ngày đăng: {{ bai_viet.ngay_dang|date:"d/m/Y" }}</p>{% endif %}
+            <p class="technique-page__description">{{ bai_viet.mo_ta_ngan|default:"Thông tin bài viết đang cập nhật." }}</p>
+          </div>
+        </article>
+      {% empty %}
+        <p class="technique-page__empty">Chưa có bài viết kỹ thuật được đăng.</p>
+      {% endfor %}
+    </section>
+    <p class="technique-page__empty" id="article-empty" hidden>Không tìm thấy bài viết phù hợp.</p>
+    {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="catalog-pagination" aria-label="Phân trang bài viết">
+        {% if page_obj.has_previous %}
+          <a href="?{% if danh_muc_dang_chon %}danh_muc={{ danh_muc_dang_chon|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Trang trước">←</a>
+        {% endif %}
+        {% for page_number in page_obj.paginator.page_range %}
+          {% if page_number == page_obj.number %}
+            <span aria-current="page">{{ page_number }}</span>
+          {% else %}
+            <a href="?{% if danh_muc_dang_chon %}danh_muc={{ danh_muc_dang_chon|urlencode }}&{% endif %}page={{ page_number }}">{{ page_number }}</a>
+          {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+          <a href="?{% if danh_muc_dang_chon %}danh_muc={{ danh_muc_dang_chon|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}" aria-label="Trang sau">→</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </main>
+
+  {% include "partials/site-footer.html" %}
+
+  <script src="{% static 'js/catalog-search.js' %}"></script>
+</body>
+</html>

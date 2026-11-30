@@ -1,0 +1,65 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thủy sản Việt Hà | Giới thiệu</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="introduction-page">
+  <header class="site-header">
+    <a class="brand" href="{% url 'catalog:trang_chu' %}" aria-label="Thủy sản Việt Hà - Trang chủ">
+      <img class="brand-logo" src="{% static 'images/logo-viet-ha.png' %}" alt="">
+      <span class="brand-name">Thủy sản Việt Hà</span>
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Mở menu" aria-controls="mobile-site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="mobile-site-nav" aria-label="Điều hướng chính">
+      <a href="{% url 'catalog:trang_chu' %}">Trang chủ</a>
+      <a href="{% url 'catalog:gioi_thieu' %}" aria-current="page">Giới thiệu</a>
+      <a href="{% url 'catalog:danh_sach_san_pham' %}">Sản phẩm</a>
+      <div class="site-nav__dropdown">
+        <a href="{% url 'catalog:ky_thuat' %}" aria-haspopup="true" aria-expanded="false">Kỹ thuật <span aria-hidden="true">▾</span></a>
+        <div class="site-nav__menu" role="menu">
+          <a href="{% url 'catalog:ky_thuat' %}" role="menuitem">Tất cả bài viết</a>
+          {% for danh_muc in danh_muc_ky_thuat %}
+            <a href="{% url 'catalog:ky_thuat' %}?danh_muc={{ danh_muc|urlencode }}" role="menuitem">{{ danh_muc }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{% url 'catalog:lien_he' %}">Liên hệ</a>
+    </nav>
+  </header>
+
+  <section class="page-banner" aria-labelledby="introduction-page-title"{% if cau_hinh_cua_hang.anh_bia_trang_noi_dung %} style="background-image: linear-gradient(105deg, rgba(8, 48, 61, 0.82), rgba(8, 48, 61, 0.48)), url('{{ cau_hinh_cua_hang.anh_bia_trang_noi_dung.url }}');"{% endif %}>
+    <h1 id="introduction-page-title">Giới thiệu</h1>
+  </section>
+
+  <main class="home-introduction introduction-page__main" aria-labelledby="introduction-title">
+    <div class="home-introduction__inner">
+      <div class="home-introduction__content">
+        <p class="home-introduction__eyebrow">Về chúng tôi</p>
+        <h2 id="introduction-title">
+          {% if cau_hinh_cua_hang.gioi_thieu_tieu_de %}
+            {{ cau_hinh_cua_hang.gioi_thieu_tieu_de }}
+          {% else %}
+            Giải pháp thủy sản bền vững
+          {% endif %}
+        </h2>
+        <p class="home-introduction__text">
+          {% if cau_hinh_cua_hang.gioi_thieu_noi_dung %}
+            {{ cau_hinh_cua_hang.gioi_thieu_noi_dung|linebreaksbr }}
+          {% else %}
+            Thủy sản Việt Hà cung cấp sản phẩm và kiến thức kỹ thuật thực tế, đồng hành cùng người nuôi trong từng giai đoạn chăm sóc ao nuôi.
+          {% endif %}
+        </p>
+        <a class="home-button home-button--dark" href="{% url 'catalog:lien_he' %}">Liên hệ tư vấn</a>
+      </div>
+    </div>
+  </main>
+
+  {% include "partials/site-footer.html" %}
+</body>
+</html>

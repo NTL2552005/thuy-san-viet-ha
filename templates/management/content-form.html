@@ -1,0 +1,26 @@
+{% extends "management/base.html" %}
+
+{% block content %}
+  <section class="management-form-card">
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="management-alert" role="alert">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div class="management-form-grid">
+        {% for field in form %}
+          <div class="management-field {% if field.name == 'mo_ta_ngan' or field.name == 'noi_dung' or field.name == 'thanh_phan' or field.name == 'cong_dung' or field.name == 'cach_dung' or field.name == 'gioi_thieu_noi_dung' or field.name == 'mo_ta_trang_chu' %}management-field--wide{% endif %}">
+            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span aria-hidden="true"> *</span>{% endif %}</label>
+            {{ field }}
+            {% if field.help_text %}<small class="management-help">{{ field.help_text }}</small>{% endif %}
+            {% for error in field.errors %}<p class="management-field__error">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      <div class="management-form-actions">
+        <a class="management-button management-button--secondary" href="{% url cancel_url %}">Hủy</a>
+        <button class="management-button management-button--primary" type="submit">Lưu nội dung</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

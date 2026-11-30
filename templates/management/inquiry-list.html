@@ -1,0 +1,69 @@
+{% extends "management/base.html" %}
+
+{% block content %}
+  <section class="management-toolbar">
+    <form class="management-filter" method="get">
+      <label for="inquiry-status">Trạng thái</label>
+      <select id="inquiry-status" name="trang_thai">
+        <option value="">Tất cả</option>
+        <option value="new" {% if status_filter == "new" %}selected{% endif %}>Mới</option>
+        <option value="processing" {% if status_filter == "processing" %}selected{% endif %}>Đang xử lý</option>
+        <option value="replied" {% if status_filter == "replied" %}selected{% endif %}>Đã phản hồi</option>
+      </select>
+      <button class="management-button management-button--secondary" type="submit">Lọc</button>
+    </form>
+    <span class="management-inquiry-summary">{{ cau_hoi|length }} tin nhắn</span>
+  </section>
+
+  <section class="management-table-card">
+    {% if cau_hoi %}
+      <div class="management-table-scroll">
+        <table class="management-table management-inquiry-table">
+          <thead>
+            <tr>
+              <th>Người gửi</th>
+              <th>Thông tin liên hệ</th>
+              <th>Nội dung</th>
+              <th>Trạng thái</th>
+              <th>Thời điểm gửi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in cau_hoi %}
+              <tr>
+                <td>
+                  <a class="management-inquiry-name" href="{% url 'catalog:quan_tri_chi_tiet_cau_hoi' item.pk %}">{{ item.ho_ten }}</a>
+                  <small>Mã #{{ item.pk }}</small>
+                </td>
+                <td class="management-inquiry-contact">
+                  {% if item.so_dien_thoai %}<a href="tel:{{ item.so_dien_thoai|cut:' ' }}">{{ item.so_dien_thoai }}</a>{% endif %}
+                  {% if item.email %}<a href="mailto:{{ item.email }}">{{ item.email }}</a>{% endif %}
+                </td>
+                <td>
+                  <a class="management-inquiry-message" href="{% url 'catalog:quan_tri_chi_tiet_cau_hoi' item.pk %}">
+                    {{ item.noi_dung|truncatechars:105 }}
+                  </a>
+                </td>
+                <td>
+                  {% if item.trang_thai == "new" %}
+                    <span class="management-badge management-badge--new">Mới</span>
+                  {% elif item.trang_thai == "processing" %}
+                    <span class="management-badge management-badge--processing">Đang xử lý</span>
+                  {% else %}
+                    <span class="management-badge management-badge--replied">Đã phản hồi</span>
+                  {% endif %}
+                </td>
+                <td>{{ item.thoi_diem_gui|date:"d/m/Y H:i" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="management-empty">
+        <h2>Chưa có tin nhắn liên hệ</h2>
+        <p>Câu hỏi khách gửi qua form Liên hệ sẽ xuất hiện tại đây.</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

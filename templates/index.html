@@ -1,0 +1,216 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thủy sản Việt Hà | Trang chủ</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="home-page">
+  <header class="site-header home-header">
+    <a class="brand" href="{% url 'catalog:trang_chu' %}" aria-label="Thủy sản Việt Hà - Trang chủ">
+      <img class="brand-logo" src="{% static 'images/logo-viet-ha.png' %}" alt="">
+      <span class="brand-name">Thủy sản Việt Hà</span>
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Mở menu" aria-controls="mobile-site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="mobile-site-nav" aria-label="Điều hướng chính">
+      <a href="{% url 'catalog:trang_chu' %}" aria-current="page">Trang chủ</a>
+      <a href="{% url 'catalog:gioi_thieu' %}">Giới thiệu</a>
+      <a href="{% url 'catalog:danh_sach_san_pham' %}">Sản phẩm</a>
+      <div class="site-nav__dropdown">
+        <a href="{% url 'catalog:ky_thuat' %}" aria-haspopup="true" aria-expanded="false">Kỹ thuật <span aria-hidden="true">▾</span></a>
+        <div class="site-nav__menu" role="menu">
+          <a href="{% url 'catalog:ky_thuat' %}" role="menuitem">Tất cả bài viết</a>
+          {% for danh_muc in danh_muc_ky_thuat %}
+            <a href="{% url 'catalog:ky_thuat' %}?danh_muc={{ danh_muc|urlencode }}" role="menuitem">{{ danh_muc }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{% url 'catalog:lien_he' %}">Liên hệ</a>
+      <a class="home-nav-cta" href="{% url 'catalog:lien_he' %}">Tư vấn kỹ thuật</a>
+    </nav>
+  </header>
+
+  <main>
+    <section
+      class="home-hero"
+      aria-labelledby="home-title"
+      {% if cau_hinh_cua_hang.anh_bia_trang_chu %}
+        style="background-image: linear-gradient(90deg, rgba(10, 43, 61, 0.96) 0%, rgba(10, 43, 61, 0.86) 43%, rgba(10, 43, 61, 0.3) 100%), url('{{ cau_hinh_cua_hang.anh_bia_trang_chu.url }}');"
+      {% endif %}
+    >
+      <div class="home-hero__inner">
+        <p class="home-hero__eyebrow">{% if cau_hinh_cua_hang.cau_khau_hieu %}{{ cau_hinh_cua_hang.cau_khau_hieu }}{% else %}Đồng hành cùng người nuôi tôm{% endif %}</p>
+        <h1 class="home-hero__title" id="home-title">
+          {% if cau_hinh_cua_hang.tieu_de_trang_chu %}
+            {{ cau_hinh_cua_hang.tieu_de_trang_chu }}
+          {% else %}
+            Giải pháp thủy sản cho ao nuôi khỏe.
+          {% endif %}
+        </h1>
+        <p class="home-hero__description">
+          {% if cau_hinh_cua_hang.mo_ta_trang_chu %}{{ cau_hinh_cua_hang.mo_ta_trang_chu }}{% else %}Sản phẩm thiết thực và kiến thức kỹ thuật giúp bạn chăm sóc ao nuôi tự tin hơn.{% endif %}
+        </p>
+        <div class="home-hero__actions">
+          <a class="home-button home-button--mint" href="{% url 'catalog:danh_sach_san_pham' %}">Khám phá sản phẩm</a>
+          <a class="home-button home-button--outline" href="{% url 'catalog:ky_thuat' %}">Đọc bài kỹ thuật</a>
+        </div>
+      </div>
+      <div class="home-hero__art" aria-hidden="true">
+        <svg class="shrimp-illustration" viewBox="0 0 640 420" role="presentation">
+          <defs>
+            <linearGradient id="shrimp-shell" x1="0.16" x2="0.88" y1="0.04" y2="0.96">
+              <stop offset="0" stop-color="#e4fff5"/>
+              <stop offset=".28" stop-color="#91e4d0"/>
+              <stop offset=".68" stop-color="#43baa9"/>
+              <stop offset="1" stop-color="#117780"/>
+            </linearGradient>
+            <linearGradient id="shrimp-underbelly" x1="0" x2="0.8" y1="0" y2="1">
+              <stop offset="0" stop-color="#e7fff5"/>
+              <stop offset="1" stop-color="#9edecf"/>
+            </linearGradient>
+            <linearGradient id="shrimp-fin" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#c5f8e9"/>
+              <stop offset="1" stop-color="#258f8b"/>
+            </linearGradient>
+            <radialGradient id="shrimp-glow">
+              <stop offset="0" stop-color="#a4f4dc" stop-opacity=".32"/>
+              <stop offset="1" stop-color="#a4f4dc" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="337" cy="207" rx="267" ry="176" fill="url(#shrimp-glow)"/>
+          <g class="shrimp-orbits" fill="none" stroke="#a9f0dd" stroke-width="1.5">
+            <ellipse cx="338" cy="205" rx="236" ry="126" stroke-opacity=".24" transform="rotate(-12 338 205)"/>
+            <path d="M91 245c48 40 122 67 204 72" stroke-dasharray="2 12" stroke-linecap="round" stroke-opacity=".64"/>
+            <path d="M439 91c37 15 68 39 91 69" stroke-dasharray="2 12" stroke-linecap="round" stroke-opacity=".64"/>
+          </g>
+          <g class="shrimp-bubbles" fill="none" stroke="#c5fff0" stroke-width="2">
+            <circle class="shrimp-bubble shrimp-bubble--one" cx="119" cy="107" r="7"/>
+            <circle class="shrimp-bubble shrimp-bubble--two" cx="490" cy="96" r="5"/>
+            <circle class="shrimp-bubble shrimp-bubble--three" cx="548" cy="265" r="8"/>
+            <circle class="shrimp-bubble shrimp-bubble--four" cx="153" cy="319" r="5"/>
+            <circle class="shrimp-bubble shrimp-bubble--five" cx="432" cy="326" r="4"/>
+          </g>
+          <g class="shrimp-body">
+            <path d="M157 164c-36-16-69-35-109-54 30 35 48 59 81 76-25 9-50 26-71 48 41-13 70-29 103-48" fill="url(#shrimp-fin)" stroke="#d7fff1" stroke-linejoin="round" stroke-width="2"/>
+            <g class="shrimp-antennae" fill="none" stroke="#c7f7e9" stroke-linecap="round">
+              <path d="M170 150C122 99 79 65 25 48" stroke-width="2.2"/>
+              <path d="M173 154C128 121 88 101 39 88" stroke-width="1.7"/>
+              <path d="M165 160C119 143 84 138 48 141" stroke-opacity=".7" stroke-width="1.2"/>
+            </g>
+            <path d="M155 159c4-40 38-66 82-67 41-1 74 22 107 41 36 22 74 25 109 40 28 12 51 31 68 55-28 18-56 24-87 16-33-8-56-29-88-29-34 0-54 22-84 37-37 18-77 11-105-13-22-19-31-50-22-80Z" fill="url(#shrimp-underbelly)" stroke="#d7fff1" stroke-width="2"/>
+            <path d="M154 158c7-37 38-64 78-66 37-1 68 17 96 37 10 16 13 39 9 61-5 22-17 41-34 54-30 15-66 16-94 1-27-15-42-49-55-87Z" fill="url(#shrimp-shell)" stroke="#e0fff4" stroke-linejoin="round" stroke-width="2.5"/>
+            <path d="M321 128c23 13 45 21 68 27 8 22 8 43-1 64-23-8-42-17-66-19 9-21 9-48-1-72Z" fill="url(#shrimp-shell)" stroke="#e0fff4" stroke-width="2"/>
+            <path d="M381 151c23 5 43 12 63 24 2 19-2 37-13 54-19-10-35-19-55-24 10-17 12-36 5-54Z" fill="url(#shrimp-shell)" stroke="#e0fff4" stroke-width="2"/>
+            <path d="M437 174c20 8 37 20 52 36-9 15-21 27-36 35-16-14-29-26-46-36 16-8 26-20 30-35Z" fill="url(#shrimp-shell)" stroke="#e0fff4" stroke-width="2"/>
+            <g class="shrimp-tail">
+              <path d="M474 198c30-13 60-12 95 3-24 18-48 30-77 35l-25-20 7-18Z" fill="url(#shrimp-fin)" stroke="#d7fff1" stroke-linejoin="round" stroke-width="2"/>
+              <path d="M477 211c28 7 49 25 65 52-31-5-57-17-81-38l16-14Z" fill="url(#shrimp-fin)" stroke="#d7fff1" stroke-linejoin="round" stroke-width="2"/>
+              <path d="M468 218c17 25 22 52 16 83-23-22-38-48-45-77l29-6Z" fill="url(#shrimp-fin)" stroke="#d7fff1" stroke-linejoin="round" stroke-width="2"/>
+            </g>
+            <g fill="none" stroke="#1b7779" stroke-linecap="round" stroke-width="1.7" opacity=".8">
+              <path d="M321 133c14 17 18 42 11 67"/>
+              <path d="M382 156c13 16 16 36 7 57"/>
+              <path d="M438 178c8 14 7 30-1 46"/>
+              <path d="M192 119c-15 23-19 49-11 79"/>
+            </g>
+            <path d="M167 164c22-24 52-35 83-34" fill="none" stroke="#effff9" stroke-linecap="round" stroke-opacity=".76" stroke-width="3"/>
+            <path d="M178 203c26 23 55 31 84 25" fill="none" stroke="#287d7c" stroke-linecap="round" stroke-opacity=".48" stroke-width="2"/>
+            <g class="shrimp-legs" fill="none" stroke="#d9fff1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M208 224c-7 18-22 31-39 39-8 4-15 10-18 18" stroke-width="2.6"/>
+              <path d="M229 229c-4 19-15 35-30 47-8 6-12 13-13 21" stroke-width="2.4"/>
+              <path d="M251 228c2 19-5 37-17 52-6 7-8 14-7 22" stroke-width="2.2"/>
+              <path d="M276 220c8 17 9 36 2 54-3 8-3 16 1 23" stroke-width="2.1"/>
+              <path d="M299 211c13 14 19 32 17 51-1 9 2 16 8 22" stroke-width="2"/>
+              <path d="M329 202c17 10 27 25 30 44 2 8 7 14 14 19" stroke-width="1.9"/>
+              <path d="M360 202c19 7 33 20 40 37 3 7 9 12 17 15" stroke-width="1.8"/>
+              <path d="M163 181c-13 11-22 24-26 39" stroke-width="2.2"/>
+            </g>
+            <path d="M165 158c-14-7-28-15-43-25 12 15 22 24 37 33" fill="none" stroke="#d4fff0" stroke-linecap="round" stroke-width="2"/>
+            <circle cx="169" cy="158" r="6" fill="#153d48"/>
+            <circle cx="171" cy="156" r="2" fill="#ffffff"/>
+            <circle cx="163" cy="168" r="2.2" fill="#168a82"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="featured-products-title">
+      <div class="home-container">
+        <div class="home-section__heading">
+          <p class="home-section__eyebrow">Cập nhật mới</p>
+          <h2 id="featured-products-title">Sản phẩm mới nhất</h2>
+        </div>
+        <div class="home-card-grid">
+          {% for san_pham in san_pham_moi %}
+            <article class="home-card">
+              <a class="home-card__image" href="{% url 'catalog:chi_tiet_san_pham' san_pham.slug %}" aria-label="Xem chi tiết {{ san_pham.ten }}">
+                {% if san_pham.anh_dai_dien %}
+                  <img src="{{ san_pham.anh_dai_dien.url }}" alt="Hình ảnh sản phẩm {{ san_pham.ten }}">
+                {% else %}
+                  <img src="{% static 'images/san-pham-placeholder.svg' %}" alt="Ảnh {{ san_pham.ten }} đang cập nhật">
+                {% endif %}
+              </a>
+              <div class="home-card__body">
+                <p class="home-card__category">{{ san_pham.danh_muc }}</p>
+                <h3><a href="{% url 'catalog:chi_tiet_san_pham' san_pham.slug %}">{{ san_pham.ten }}</a></h3>
+                <p class="home-card__description">{{ san_pham.mo_ta_ngan|default:"Thông tin mô tả sản phẩm đang cập nhật." }}</p>
+              </div>
+            </article>
+          {% empty %}
+            <p class="home-card__description">Sản phẩm đang được cập nhật. Mời bạn quay lại sau.</p>
+          {% endfor %}
+        </div>
+        <div class="home-section__action">
+          <a class="home-button home-button--dark" href="{% url 'catalog:danh_sach_san_pham' %}">Tất cả sản phẩm</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-section--tinted" aria-labelledby="featured-articles-title">
+      <div class="home-container">
+        <div class="home-section__heading">
+          <p class="home-section__eyebrow">Chia sẻ kinh nghiệm</p>
+          <h2 id="featured-articles-title">Bài viết kỹ thuật mới nhất</h2>
+        </div>
+        <div class="home-card-grid">
+          {% for bai_viet in bai_viet_moi %}
+            <article class="home-card">
+              <a class="home-card__image" href="{% url 'catalog:chi_tiet_ky_thuat' bai_viet.slug %}" aria-label="Đọc bài {{ bai_viet.tieu_de }}">
+                {% if bai_viet.anh_bia %}
+                  <img src="{{ bai_viet.anh_bia.url }}" alt="Ảnh bìa bài viết {{ bai_viet.tieu_de }}">
+                {% else %}
+                  <img src="{% static 'images/bai-viet-placeholder.svg' %}" alt="Ảnh bài viết {{ bai_viet.tieu_de }} đang cập nhật">
+                {% endif %}
+              </a>
+              <div class="home-card__body">
+                <p class="home-card__category">{{ bai_viet.danh_muc }}</p>
+                <h3><a href="{% url 'catalog:chi_tiet_ky_thuat' bai_viet.slug %}">{{ bai_viet.tieu_de }}</a></h3>
+                {% if bai_viet.ngay_dang %}<p class="home-card__date">{{ bai_viet.ngay_dang|date:"d/m/Y" }}</p>{% endif %}
+                <p class="home-card__description">{{ bai_viet.mo_ta_ngan|default:"Thông tin bài viết đang cập nhật." }}</p>
+              </div>
+            </article>
+          {% empty %}
+            <p class="home-card__description">Bài viết kỹ thuật đang được cập nhật. Mời bạn quay lại sau.</p>
+          {% endfor %}
+        </div>
+        <div class="home-section__action">
+          <a class="home-button home-button--dark" href="{% url 'catalog:ky_thuat' %}">Tất cả bài viết</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-contact" aria-labelledby="home-contact-title">
+      <div class="home-contact__inner">
+        <h2 id="home-contact-title">Cần trao đổi về ao nuôi?</h2>
+        <a class="home-button home-button--mint" href="{% url 'catalog:lien_he' %}">Liên hệ tư vấn</a>
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/site-footer.html" %}
+</body>
+</html>

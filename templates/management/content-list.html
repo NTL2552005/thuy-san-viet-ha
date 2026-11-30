@@ -1,0 +1,98 @@
+{% extends "management/base.html" %}
+
+{% block content %}
+  <section class="management-toolbar">
+    <form class="management-filter" method="get">
+      <label for="status-filter">Trạng thái</label>
+      <select id="status-filter" name="trang_thai">
+        <option value="">Tất cả</option>
+        <option value="draft" {% if status_filter == "draft" %}selected{% endif %}>Bản nháp</option>
+        <option value="published" {% if status_filter == "published" %}selected{% endif %}>Đã đăng</option>
+      </select>
+      <button class="management-button management-button--secondary" type="submit">Lọc</button>
+    </form>
+    {% if can_add %}
+      <a class="management-button management-button--primary" href="{% url create_url %}">+ Thêm mới</a>
+    {% endif %}
+  </section>
+
+  <section class="management-table-card">
+    {% if items %}
+      <div class="management-table-scroll">
+        <table class="management-table">
+          <thead>
+            <tr>
+              <th>Nội dung</th>
+              <th>Danh mục</th>
+              <th>Trạng thái</th>
+              {% if content_type == "article" %}<th>Ngày đăng</th>{% else %}<th>Cập nhật</th>{% endif %}
+              <th><span class="visually-hidden">Thao tác</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+              <tr>
+                <td>
+                  <strong class="management-item-title">
+                    {% if content_type == "product" %}{{ item.ten }}{% else %}{{ item.tieu_de }}{% endif %}
+                  </strong>
+                  <small>
+                    {% if content_type == "product" %}{{ item.slug }}{% else %}{{ item.slug }}{% endif %}
+                  </small>
+                </td>
+                <td>{% if content_type == "product" %}{{ item.danh_muc }}{% else %}{{ item.danh_muc }}{% endif %}</td>
+                <td>
+                  {% if item.trang_thai == "published" %}
+                    <span class="management-badge management-badge--published">Đã đăng</span>
+                  {% else %}
+                    <span class="management-badge management-badge--draft">Bản nháp</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if content_type == "product" %}{{ item.thoi_diem_cap_nhat|date:"d/m/Y H:i" }}{% else %}{{ item.ngay_dang|date:"d/m/Y"|default:"Chưa đặt" }}{% endif %}
+                </td>
+                <td class="management-actions">
+                  {% if can_change %}
+                    <a href="{% url edit_url item.pk %}">Chỉnh sửa</a>
+                  {% endif %}
+                  {% if can_delete %}
+                    <a class="management-actions__delete" href="{% url delete_url item.pk %}">Xóa</a>
+                  {% endif %}
+                  {% if item.trang_thai == "published" %}
+                    {% if content_type == "product" %}
+                      <a href="{% url 'catalog:chi_tiet_san_pham' item.slug %}" target="_blank" rel="noopener">Xem</a>
+                    {% else %}
+                      <a href="{% url 'catalog:chi_tiet_ky_thuat' item.slug %}" target="_blank" rel="noopener">Xem</a>
+                    {% endif %}
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="management-empty">
+        <h2>Chưa có nội dung</h2>
+        <p>Tạo nội dung đầu tiên để bắt đầu cập nhật website.</p>
+      </div>
+    {% endif %}
+  </section>
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="management-pagination" aria-label="Phân trang">
+      {% if page_obj.has_previous %}
+        <a href="?{% if status_filter %}trang_thai={{ status_filter|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Trang trước">←</a>
+      {% endif %}
+      {% for page_number in page_obj.paginator.page_range %}
+        {% if page_number == page_obj.number %}
+          <span aria-current="page">{{ page_number }}</span>
+        {% else %}
+          <a href="?{% if status_filter %}trang_thai={{ status_filter|urlencode }}&{% endif %}page={{ page_number }}">{{ page_number }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if page_obj.has_next %}
+        <a href="?{% if status_filter %}trang_thai={{ status_filter|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}" aria-label="Trang sau">→</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

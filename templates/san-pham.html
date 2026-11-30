@@ -1,0 +1,149 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thủy sản Việt Hà | Sản phẩm</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    .products-page .catalog-pagination {
+      width: 100%;
+      display: flex !important;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 32px auto 0;
+    }
+    .products-page .catalog-pagination a,
+    .products-page .catalog-pagination span {
+      box-sizing: border-box !important;
+      width: 44px !important;
+      min-width: 44px !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      display: inline-flex !important;
+      flex: 0 0 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #cddde1;
+      border-radius: 50% !important;
+      background: #ffffff;
+      color: #123b55;
+      font-weight: 700;
+      line-height: 44px;
+      text-align: center;
+      text-decoration: none;
+    }
+    .products-page .catalog-pagination [aria-current="page"] {
+      border: 2px solid #16727a;
+      background: #16727a;
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(22, 114, 122, 0.24);
+    }
+  </style>
+</head>
+<body class="products-page">
+  <header class="site-header">
+    <a class="brand" href="{% url 'catalog:trang_chu' %}" aria-label="Thủy sản Việt Hà - Trang chủ">
+      <img class="brand-logo" src="{% static 'images/logo-viet-ha.png' %}" alt="">
+      <span class="brand-name">Thủy sản Việt Hà</span>
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Mở menu" aria-controls="mobile-site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="mobile-site-nav" aria-label="Điều hướng chính">
+      <a href="{% url 'catalog:trang_chu' %}">Trang chủ</a>
+      <a href="{% url 'catalog:gioi_thieu' %}">Giới thiệu</a>
+      <a href="{% url 'catalog:danh_sach_san_pham' %}" aria-current="page">Sản phẩm</a>
+      <div class="site-nav__dropdown">
+        <a href="{% url 'catalog:ky_thuat' %}" aria-haspopup="true" aria-expanded="false">Kỹ thuật <span aria-hidden="true">▾</span></a>
+        <div class="site-nav__menu" role="menu">
+          <a href="{% url 'catalog:ky_thuat' %}" role="menuitem">Tất cả bài viết</a>
+          {% for danh_muc in danh_muc_ky_thuat %}
+            <a href="{% url 'catalog:ky_thuat' %}?danh_muc={{ danh_muc|urlencode }}" role="menuitem">{{ danh_muc }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{% url 'catalog:lien_he' %}">Liên hệ</a>
+    </nav>
+  </header>
+
+  <section class="page-banner" aria-labelledby="products-page-title"{% if cau_hinh_cua_hang.anh_bia_trang_noi_dung %} style="background-image: linear-gradient(105deg, rgba(8, 48, 61, 0.82), rgba(8, 48, 61, 0.48)), url('{{ cau_hinh_cua_hang.anh_bia_trang_noi_dung.url }}');"{% endif %}>
+    <h1 id="products-page-title">Sản phẩm</h1>
+  </section>
+
+  <main class="products-page__main">
+    <div class="products-page__heading">
+      <p class="products-page__intro">Khám phá các sản phẩm hỗ trợ chăm sóc ao nuôi.</p>
+    </div>
+
+    <div class="products-page__search-wrap">
+      <label class="products-page__sr-only" for="product-search">Tìm sản phẩm</label>
+      <input
+        class="products-page__search"
+        id="product-search"
+        type="search"
+        placeholder="Tìm theo tên hoặc danh mục..."
+        autocomplete="off"
+        data-catalog-search
+        data-search-grid="product-grid"
+        data-search-results="product-result-count"
+        data-search-empty="product-empty"
+        data-search-label="sản phẩm"
+      >
+    </div>
+    <p class="products-page__result-count" id="product-result-count" aria-live="polite">
+      {% if page_obj.paginator.count %}
+        Đang hiển thị {{ page_obj.start_index }}–{{ page_obj.end_index }} trong tổng số {{ page_obj.paginator.count }} sản phẩm.
+      {% else %}
+        Đang hiển thị 0 sản phẩm.
+      {% endif %}
+    </p>
+
+    <section class="products-page__grid" id="product-grid" aria-label="Danh sách sản phẩm">
+      {% for san_pham in san_pham %}
+        <article class="products-page__card" data-search="{{ san_pham.ten }} {{ san_pham.danh_muc }}">
+          <a class="products-page__image" href="{% url 'catalog:chi_tiet_san_pham' san_pham.slug %}" aria-label="Xem chi tiết {{ san_pham.ten }}">
+            {% if san_pham.anh_dai_dien %}
+              <img src="{{ san_pham.anh_dai_dien.url }}" alt="Hình ảnh sản phẩm {{ san_pham.ten }}">
+            {% else %}
+              <img src="{% static 'images/san-pham-placeholder.svg' %}" alt="Ảnh {{ san_pham.ten }} đang cập nhật">
+            {% endif %}
+          </a>
+          <div class="products-page__card-body">
+            <p class="products-page__category">{{ san_pham.danh_muc }}</p>
+            <h2><a href="{% url 'catalog:chi_tiet_san_pham' san_pham.slug %}">{{ san_pham.ten }}</a></h2>
+            <p class="products-page__description">{{ san_pham.mo_ta_ngan|default:"Thông tin mô tả sản phẩm đang cập nhật." }}</p>
+          </div>
+        </article>
+      {% empty %}
+        <p class="products-page__empty">Chưa có sản phẩm được đăng.</p>
+      {% endfor %}
+    </section>
+    <p class="products-page__empty" id="product-empty" hidden>Không tìm thấy sản phẩm phù hợp.</p>
+    {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="catalog-pagination" aria-label="Phân trang sản phẩm">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}" aria-label="Trang trước">←</a>
+        {% endif %}
+        {% for page_number in page_obj.paginator.page_range %}
+          {% if page_number == page_obj.number %}
+            <span aria-current="page">{{ page_number }}</span>
+          {% else %}
+            <a href="?page={{ page_number }}">{{ page_number }}</a>
+          {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}" aria-label="Trang sau">→</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </main>
+
+  {% include "partials/site-footer.html" %}
+
+  <script src="{% static 'js/catalog-search.js' %}"></script>
+</body>
+</html>

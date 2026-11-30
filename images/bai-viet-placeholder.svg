@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Ảnh bài viết đang cập nhật</title>
+  <desc id="description">Minh họa ao nuôi dùng làm ảnh tạm cho bài viết kỹ thuật.</desc>
+  <rect width="640" height="400" rx="24" fill="#eaf4f5"/>
+  <circle cx="500" cy="92" r="42" fill="#fff" opacity=".8"/>
+  <path d="M0 204c110-33 198 22 307-3s215-25 333 4v195H0z" fill="#a6d2cf"/>
+  <path d="M0 258c112-30 211 23 324-2s211-19 316 5v139H0z" fill="#35888d"/>
+  <path d="M74 300c82-19 145 13 223-3M337 336c79-20 142 12 220-4" fill="none" stroke="#c6e7e2" stroke-linecap="round" stroke-width="8"/>
+  <path d="M184 156c-24-35-54-38-71-16-20 27 4 63 71 106 67-43 91-79 71-106-17-22-47-19-71 16z" fill="#fff" opacity=".9"/>
+  <text x="320" y="376" fill="#365466" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle">Ảnh bài viết đang cập nhật</text>
+</svg>

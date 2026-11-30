@@ -1,0 +1,104 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thủy sản Việt Hà | Liên hệ</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="contact-page">
+  <header class="site-header">
+    <a class="brand" href="{% url 'catalog:trang_chu' %}" aria-label="Thủy sản Việt Hà - Trang chủ">
+      <img class="brand-logo" src="{% static 'images/logo-viet-ha.png' %}" alt="">
+      <span class="brand-name">Thủy sản Việt Hà</span>
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Mở menu" aria-controls="mobile-site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="mobile-site-nav" aria-label="Điều hướng chính">
+      <a href="{% url 'catalog:trang_chu' %}">Trang chủ</a>
+      <a href="{% url 'catalog:gioi_thieu' %}">Giới thiệu</a>
+      <a href="{% url 'catalog:danh_sach_san_pham' %}">Sản phẩm</a>
+      <div class="site-nav__dropdown">
+        <a href="{% url 'catalog:ky_thuat' %}" aria-haspopup="true" aria-expanded="false">Kỹ thuật <span aria-hidden="true">▾</span></a>
+        <div class="site-nav__menu" role="menu">
+          <a href="{% url 'catalog:ky_thuat' %}" role="menuitem">Tất cả bài viết</a>
+          {% for danh_muc in danh_muc_ky_thuat %}
+            <a href="{% url 'catalog:ky_thuat' %}?danh_muc={{ danh_muc|urlencode }}" role="menuitem">{{ danh_muc }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{% url 'catalog:lien_he' %}" aria-current="page">Liên hệ</a>
+    </nav>
+  </header>
+
+  <section class="page-banner" aria-labelledby="contact-page-title"{% if cau_hinh_cua_hang.anh_bia_trang_noi_dung %} style="background-image: linear-gradient(105deg, rgba(8, 48, 61, 0.82), rgba(8, 48, 61, 0.48)), url('{{ cau_hinh_cua_hang.anh_bia_trang_noi_dung.url }}');"{% endif %}>
+    <h1 id="contact-page-title">Liên hệ</h1>
+  </section>
+
+  <main class="contact-page__main">
+    <div class="contact-page__layout">
+      <section class="contact-card contact-store" aria-labelledby="store-title">
+        <p class="contact-card__eyebrow">Thủy sản Việt Hà</p>
+        <h2 id="store-title">Thông tin cửa hàng</h2>
+        <dl class="contact-store__details">
+          <div>
+            <dt>Địa chỉ cửa hàng</dt>
+            <dd>{% if cau_hinh_cua_hang.dia_chi %}{{ cau_hinh_cua_hang.dia_chi }}{% else %}Đang cập nhật{% endif %}</dd>
+          </div>
+          <div>
+            <dt>Số điện thoại</dt>
+            <dd>{% if cau_hinh_cua_hang.so_dien_thoai %}<a href="tel:{{ cau_hinh_cua_hang.so_dien_thoai|cut:' ' }}">{{ cau_hinh_cua_hang.so_dien_thoai }}</a>{% else %}Đang cập nhật{% endif %}</dd>
+          </div>
+          <div>
+            <dt>Gmail</dt>
+            <dd>{% if cau_hinh_cua_hang.email %}<a href="mailto:{{ cau_hinh_cua_hang.email }}">{{ cau_hinh_cua_hang.email }}</a>{% else %}Đang cập nhật{% endif %}</dd>
+          </div>
+          <div>
+            <dt>Giờ làm việc</dt>
+            <dd>{% if cau_hinh_cua_hang.gio_lam_viec %}{{ cau_hinh_cua_hang.gio_lam_viec }}{% else %}Đang cập nhật{% endif %}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="contact-card" aria-labelledby="contact-form-title">
+        <p class="contact-card__eyebrow">Chúng tôi sẵn sàng hỗ trợ</p>
+        <h2 id="contact-form-title">Gửi câu hỏi</h2>
+        <form class="contact-form" id="contact-form" method="post" novalidate>
+          {% csrf_token %}
+          <div class="contact-form__field">
+            <label for="contact-name">Họ và tên <span aria-hidden="true">*</span></label>
+            {{ form.ho_ten }}
+            <p class="contact-form__error" id="contact-name-error" aria-live="polite">{% for error in form.ho_ten.errors %}{{ error }}{% endfor %}</p>
+          </div>
+
+          <div class="contact-form__row">
+            <div class="contact-form__field">
+              <label for="contact-phone">Số điện thoại</label>
+              {{ form.so_dien_thoai }}
+              <p class="contact-form__error" id="contact-phone-error" aria-live="polite">{% for error in form.so_dien_thoai.errors %}{{ error }}{% endfor %}</p>
+            </div>
+            <div class="contact-form__field">
+              <label for="contact-email">Email</label>
+              {{ form.email }}
+              <p class="contact-form__error" id="contact-email-error" aria-live="polite">{% for error in form.email.errors %}{{ error }}{% endfor %}</p>
+            </div>
+          </div>
+
+          <div class="contact-form__field">
+            <label for="contact-message">Nội dung câu hỏi <span aria-hidden="true">*</span></label>
+            {{ form.noi_dung }}
+            <p class="contact-form__error" id="contact-message-error" aria-live="polite">{% for error in form.noi_dung.errors %}{{ error }}{% endfor %}</p>
+          </div>
+
+          <button class="button button-primary contact-form__submit" type="submit">Gửi câu hỏi</button>
+          <p class="contact-form__status" id="contact-form-status" role="status" aria-live="polite">{% for message in messages %}{{ message }}{% endfor %}</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  {% include "partials/site-footer.html" %}
+</body>
+</html>

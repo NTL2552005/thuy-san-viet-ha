@@ -1,0 +1,57 @@
+{% extends "management/base.html" %}
+
+{% block content %}
+  <a class="management-back-link" href="{% url 'catalog:quan_tri_hop_thu' %}">← Quay lại hộp thư</a>
+  <div class="management-inquiry-detail">
+    <article class="management-inquiry-card">
+      <header class="management-inquiry-card__header">
+        <div>
+          <p class="management-eyebrow">TIN NHẮN #{{ cau_hoi.pk }}</p>
+          <h2>{{ cau_hoi.ho_ten }}</h2>
+          <time datetime="{{ cau_hoi.thoi_diem_gui|date:'c' }}">Gửi lúc {{ cau_hoi.thoi_diem_gui|date:"H:i · d/m/Y" }}</time>
+        </div>
+        {% if cau_hoi.trang_thai == "new" %}
+          <span class="management-badge management-badge--new">Mới</span>
+        {% elif cau_hoi.trang_thai == "processing" %}
+          <span class="management-badge management-badge--processing">Đang xử lý</span>
+        {% else %}
+          <span class="management-badge management-badge--replied">Đã phản hồi</span>
+        {% endif %}
+      </header>
+
+      <section class="management-inquiry-contact-card" aria-label="Thông tin liên hệ khách hàng">
+        {% if cau_hoi.so_dien_thoai %}
+          <div><span>Số điện thoại</span><a href="tel:{{ cau_hoi.so_dien_thoai|cut:' ' }}">{{ cau_hoi.so_dien_thoai }}</a></div>
+        {% endif %}
+        {% if cau_hoi.email %}
+          <div><span>Email</span><a href="mailto:{{ cau_hoi.email }}">{{ cau_hoi.email }}</a></div>
+        {% endif %}
+      </section>
+
+      <section class="management-inquiry-body">
+        <h3>Nội dung câu hỏi</h3>
+        <div>{{ cau_hoi.noi_dung|linebreaks }}</div>
+      </section>
+    </article>
+
+    <aside class="management-inquiry-actions">
+      <h2>Phản hồi khách hàng</h2>
+      <p>Liên hệ trực tiếp bằng thông tin khách đã cung cấp.</p>
+      {% if cau_hoi.so_dien_thoai %}
+        <a class="management-button management-button--secondary" href="tel:{{ cau_hoi.so_dien_thoai|cut:' ' }}">Gọi điện</a>
+      {% endif %}
+      {% if cau_hoi.email %}
+        <a class="management-button management-button--primary" href="mailto:{{ cau_hoi.email }}?subject=Ph%E1%BA%A3n%20h%E1%BB%93i%20c%C3%A2u%20h%E1%BB%8Fi%20-%20Th%E1%BB%A7y%20s%E1%BA%A3n%20Vi%E1%BB%87t%20H%C3%A0">Soạn email trả lời</a>
+      {% endif %}
+
+      {% if can_change_inquiry %}
+        <form class="management-inquiry-status-form" method="post" action="{% url 'catalog:quan_tri_cap_nhat_trang_thai_cau_hoi' cau_hoi.pk %}">
+          {% csrf_token %}
+          <label for="{{ status_form.trang_thai.id_for_label }}">{{ status_form.trang_thai.label }}</label>
+          {{ status_form.trang_thai }}
+          <button class="management-button management-button--primary" type="submit">Cập nhật trạng thái</button>
+        </form>
+      {% endif %}
+    </aside>
+  </div>
+{% endblock %}

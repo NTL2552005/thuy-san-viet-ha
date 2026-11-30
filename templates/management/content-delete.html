@@ -1,0 +1,14 @@
+{% extends "management/base.html" %}
+
+{% block content %}
+  <section class="management-confirm-card">
+    <span class="management-confirm-card__icon">!</span>
+    <h2>Bạn chắc chắn muốn xóa nội dung này?</h2>
+    <p><strong>{{ item }}</strong> sẽ bị xóa khỏi website. Thao tác này không thể hoàn tác.</p>
+    <form method="post">
+      {% csrf_token %}
+      <a class="management-button management-button--secondary" href="{% url cancel_url %}">Quay lại</a>
+      <button class="management-button management-button--danger" type="submit">Xác nhận xóa</button>
+    </form>
+  </section>
+{% endblock %}

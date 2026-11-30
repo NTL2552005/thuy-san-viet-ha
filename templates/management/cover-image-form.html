@@ -1,0 +1,29 @@
+{% extends "management/base.html" %}
+
+{% block content %}
+  <section class="management-form-card">
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="management-alert" role="alert">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div class="management-form-grid">
+        {% for field in form %}
+          <div class="management-field management-field--wide">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {% if field.value %}
+              <p class="management-help">Ảnh hiện tại: {{ field.value }}</p>
+            {% endif %}
+            {{ field }}
+            {% if field.help_text %}<small class="management-help">{{ field.help_text }}</small>{% endif %}
+            {% for error in field.errors %}<p class="management-field__error">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      <div class="management-form-actions">
+        <a class="management-button management-button--secondary" href="{% url 'catalog:quan_tri_tong_quan' %}">Hủy</a>
+        <button class="management-button management-button--primary" type="submit">Lưu ảnh bìa</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

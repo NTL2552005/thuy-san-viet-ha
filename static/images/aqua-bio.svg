@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title description">
+  <title id="title">Aqua Bio</title>
+  <desc id="description">Hình minh họa sản phẩm Aqua Bio; ảnh sản phẩm đang cập nhật.</desc>
+  <rect width="640" height="480" rx="24" fill="#edf5f6"/>
+  <circle cx="320" cy="214" r="128" fill="#d9ecee"/>
+  <path d="M296 111h48v36l21 24v133a24 24 0 0 1-24 24h-42a24 24 0 0 1-24-24V171l21-24z" fill="#fff" stroke="#17616d" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M296 111h48v27h-48z" fill="#17616d"/>
+  <path d="M279 205h82v67a20 20 0 0 1-20 20h-42a20 20 0 0 1-20-20z" fill="#b8dfe0"/>
+  <text x="320" y="245" fill="#123b55" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle">AQUA BIO</text>
+  <text x="320" y="410" fill="#587080" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle">Hình ảnh sản phẩm đang cập nhật</text>
+</svg>

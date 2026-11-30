@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thủy sản Việt Hà | Liên hệ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="contact-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Thủy sản Việt Hà - Trang chủ">
+      <img class="brand-logo" src="images/logo-viet-ha.png" alt="">
+      <span class="brand-name">Thủy sản Việt Hà</span>
+    </a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="san-pham.html">Sản phẩm</a>
+      <a href="ky-thuat.html">Kỹ thuật</a>
+      <a href="lien-he.html" aria-current="page">Liên hệ</a>
+    </nav>
+  </header>
+
+  <section class="page-banner" aria-labelledby="contact-page-title">
+    <h1 id="contact-page-title">Liên hệ</h1>
+  </section>
+
+  <main class="contact-page__main">
+    <div class="contact-page__layout">
+      <section class="contact-card contact-store" aria-labelledby="store-title">
+        <p class="contact-card__eyebrow">Thủy sản Việt Hà</p>
+        <h2 id="store-title">Thông tin cửa hàng</h2>
+        <dl class="contact-store__details">
+          <div>
+            <dt>Địa chỉ cửa hàng</dt>
+            <dd>Đang cập nhật</dd>
+          </div>
+          <div>
+            <dt>Số điện thoại</dt>
+            <dd>Đang cập nhật</dd>
+          </div>
+          <div>
+            <dt>Gmail</dt>
+            <dd>Đang cập nhật</dd>
+          </div>
+          <div>
+            <dt>Giờ làm việc</dt>
+            <dd>Đang cập nhật</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="contact-card" aria-labelledby="contact-form-title">
+        <p class="contact-card__eyebrow">Chúng tôi sẵn sàng hỗ trợ</p>
+        <h2 id="contact-form-title">Gửi câu hỏi</h2>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="contact-form__field">
+            <label for="contact-name">Họ và tên <span aria-hidden="true">*</span></label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required
+              aria-describedby="contact-name-error">
+            <p class="contact-form__error" id="contact-name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="contact-form__row">
+            <div class="contact-form__field">
+              <label for="contact-phone">Số điện thoại</label>
+              <input id="contact-phone" name="phone" type="tel" inputmode="tel"
+                autocomplete="tel" aria-describedby="contact-phone-error">
+              <p class="contact-form__error" id="contact-phone-error" aria-live="polite"></p>
+            </div>
+            <div class="contact-form__field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email"
+                aria-describedby="contact-email-error">
+              <p class="contact-form__error" id="contact-email-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="contact-form__field">
+            <label for="contact-message">Nội dung câu hỏi <span aria-hidden="true">*</span></label>
+            <textarea id="contact-message" name="message" rows="5" required
+              aria-describedby="contact-message-error"></textarea>
+            <p class="contact-form__error" id="contact-message-error" aria-live="polite"></p>
+          </div>
+
+          <button class="button button-primary contact-form__submit" type="submit">Gửi câu hỏi</button>
+          <p class="contact-form__status" id="contact-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="index.html">
+          <img src="images/logo-viet-ha.png" alt="">
+          <span>Thủy sản Việt Hà</span>
+        </a>
+        <p class="site-footer__tagline">Đồng hành cùng người nuôi tôm.</p>
+      </div>
+      <address class="site-footer__contact">
+        <p class="site-footer__contact-title">Thông tin liên hệ</p>
+        <p><span>Địa chỉ cửa hàng:</span> Đang cập nhật</p>
+        <p><span>Điện thoại:</span> Đang cập nhật</p>
+        <p><span>Gmail:</span> Đang cập nhật</p>
+      </address>
+      <div class="site-footer__visitors">
+        <p>Khách truy cập</p>
+        <strong>Đang cập nhật</strong>
+      </div>
+    </div>
+  </footer>
+  <script src="js/contact-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="title description">
+  <title id="title">Theo dõi chất lượng nước</title>
+  <desc id="description">Minh họa mặt ao nuôi, giọt nước và thiết bị kiểm tra chất lượng nước.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#eaf5f6"/>
+      <stop offset="1" stop-color="#cfe8e9"/>
+    </linearGradient>
+    <linearGradient id="pond" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#64b6b7"/>
+      <stop offset="1" stop-color="#17616d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="480" fill="url(#sky)"/>
+  <circle cx="960" cy="104" r="52" fill="#ffffff" opacity=".8"/>
+  <path d="M0 254c150-42 282 30 431-2s285-40 417-3 238 22 352-9v240H0z" fill="#a6d2cf"/>
+  <path d="M0 304c170-43 295 30 457-3s300-31 436 4 216 15 307-8v183H0z" fill="url(#pond)"/>
+  <path d="M73 350c145-30 230 19 356-3M491 380c120-26 201 15 314-8M846 337c87-17 172 10 263-6" fill="none" stroke="#bce5e1" stroke-linecap="round" stroke-width="8" opacity=".75"/>
+  <path d="M169 224c-29-42-63-45-83-19-24 32 4 75 83 126 80-51 108-94 83-126-20-26-54-23-83 19z" fill="#fff" opacity=".92"/>
+  <path d="M882 182h76a20 20 0 0 1 20 20v132a20 20 0 0 1-20 20h-76a20 20 0 0 1-20-20V202a20 20 0 0 1 20-20z" fill="#fff" stroke="#17616d" stroke-width="8"/>
+  <rect x="878" y="214" width="84" height="76" rx="8" fill="#d9ecee"/>
+  <path d="M899 259l17-19 15 12 23-25" fill="none" stroke="#16727a" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <circle cx="920" cy="320" r="7" fill="#17616d"/>
+  <path d="M920 351v27" stroke="#17616d" stroke-width="8"/>
+</svg>

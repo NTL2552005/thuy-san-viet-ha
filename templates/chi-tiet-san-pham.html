@@ -1,0 +1,117 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ san_pham.ten }} | Thủy sản Việt Hà</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'catalog:trang_chu' %}" aria-label="Thủy sản Việt Hà - Trang chủ">
+      <img class="brand-logo" src="{% static 'images/logo-viet-ha.png' %}" alt="">
+      <span class="brand-name">Thủy sản Việt Hà</span>
+    </a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Mở menu" aria-controls="mobile-site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="mobile-site-nav" aria-label="Điều hướng chính">
+      <a href="{% url 'catalog:trang_chu' %}">Trang chủ</a>
+      <a href="{% url 'catalog:gioi_thieu' %}">Giới thiệu</a>
+      <a href="{% url 'catalog:danh_sach_san_pham' %}" aria-current="page">Sản phẩm</a>
+      <div class="site-nav__dropdown">
+        <a href="{% url 'catalog:ky_thuat' %}" aria-haspopup="true" aria-expanded="false">Kỹ thuật <span aria-hidden="true">▾</span></a>
+        <div class="site-nav__menu" role="menu">
+          <a href="{% url 'catalog:ky_thuat' %}" role="menuitem">Tất cả bài viết</a>
+          {% for danh_muc in danh_muc_ky_thuat %}
+            <a href="{% url 'catalog:ky_thuat' %}?danh_muc={{ danh_muc|urlencode }}" role="menuitem">{{ danh_muc }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{% url 'catalog:lien_he' %}">Liên hệ</a>
+    </nav>
+  </header>
+
+  <main class="product-detail">
+    <a class="back-link" href="{% url 'catalog:danh_sach_san_pham' %}">← Quay về sản phẩm</a>
+
+    <section class="product-detail__overview" aria-labelledby="product-name">
+      <div class="product-detail__image">
+        {% if san_pham.anh_dai_dien %}
+          <img id="product-detail-image" src="{{ san_pham.anh_dai_dien.url }}" alt="Hình ảnh sản phẩm {{ san_pham.ten }}">
+        {% else %}
+          <img id="product-detail-image" src="{% static 'images/san-pham-placeholder.svg' %}" alt="Ảnh {{ san_pham.ten }} đang cập nhật">
+        {% endif %}
+      </div>
+      <div class="product-detail__summary">
+        <p class="product-category">{{ san_pham.danh_muc }}</p>
+        <h1>{{ san_pham.ten }}</h1>
+        <p class="product-description">{{ san_pham.mo_ta_ngan|default:"Thông tin mô tả sản phẩm đang cập nhật." }}</p>
+        <dl class="product-facts">
+          <div>
+            <dt>Thành phần</dt>
+            <dd>{{ san_pham.thanh_phan|default:"Đang cập nhật" }}</dd>
+          </div>
+          <div>
+            <dt>Quy cách</dt>
+            <dd>{{ san_pham.quy_cach|default:"Đang cập nhật" }}</dd>
+          </div>
+        </dl>
+        <a class="button button-primary" href="{% url 'catalog:lien_he' %}">Liên hệ tư vấn</a>
+      </div>
+    </section>
+
+    <section class="product-information" aria-label="Thông tin sản phẩm">
+      <div class="product-tabs" role="tablist" aria-label="Thông tin {{ san_pham.ten }}">
+        <button id="tab-details" class="product-tab" type="button" role="tab"
+          aria-selected="true" aria-controls="panel-details" tabindex="0">
+          Thông tin chi tiết
+        </button>
+        <button id="tab-application" class="product-tab" type="button" role="tab"
+          aria-selected="false" aria-controls="panel-application" tabindex="-1">
+          Ứng dụng thực tế
+        </button>
+      </div>
+      <div id="panel-details" class="product-tab-panel" role="tabpanel"
+        aria-labelledby="tab-details" tabindex="0">
+        <h2>Công dụng</h2>
+        <p>{{ san_pham.cong_dung|default:"Đang cập nhật" }}</p>
+      </div>
+      <div id="panel-application" class="product-tab-panel" role="tabpanel"
+        aria-labelledby="tab-application" tabindex="0" hidden>
+        <h2>Cách dùng</h2>
+        <p>{{ san_pham.cach_dung|default:"Đang cập nhật" }}</p>
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/site-footer.html" %}
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+    function activateTab(tab) {
+      tabs.forEach((currentTab) => {
+        const selected = currentTab === tab;
+        currentTab.setAttribute('aria-selected', String(selected));
+        currentTab.tabIndex = selected ? 0 : -1;
+        document.getElementById(currentTab.getAttribute('aria-controls')).hidden = !selected;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const direction = event.key === 'ArrowRight' ? 1 : -1;
+          const nextTab = tabs[(index + direction + tabs.length) % tabs.length];
+          activateTab(nextTab);
+          nextTab.focus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

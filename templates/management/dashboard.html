@@ -1,0 +1,61 @@
+{% extends "management/base.html" %}
+
+{% block content %}
+  <section class="management-welcome">
+    <div>
+      <p class="management-eyebrow">Xin chào, {{ request.user.get_full_name|default:request.user.username }}</p>
+      <h2>Quản lý nội dung website của bạn</h2>
+      <p>Tạo nội dung, lưu bản nháp hoặc đăng ngay để khách hàng nhìn thấy trên website.</p>
+    </div>
+  </section>
+
+  <section class="management-stats" aria-label="Thống kê nội dung">
+    {% if can_quan_ly_san_pham %}
+      <a class="management-stat" href="{% url 'catalog:quan_tri_danh_sach_san_pham' %}">
+        <span class="management-stat__icon">SP</span>
+        <span class="management-stat__label">Sản phẩm</span>
+        <strong>{{ san_pham_count }}</strong>
+        <small>{{ san_pham_da_dang_count }} đang hiển thị</small>
+      </a>
+    {% endif %}
+    {% if can_quan_ly_bai_viet %}
+      <a class="management-stat" href="{% url 'catalog:quan_tri_danh_sach_bai_viet' %}">
+        <span class="management-stat__icon">BV</span>
+        <span class="management-stat__label">Bài viết kỹ thuật</span>
+        <strong>{{ bai_viet_count }}</strong>
+        <small>{{ bai_viet_da_dang_count }} đang hiển thị</small>
+      </a>
+    {% endif %}
+    {% if can_xem_cau_hoi %}
+      <a class="management-stat" href="{% url 'catalog:quan_tri_hop_thu' %}">
+        <span class="management-stat__icon">LH</span>
+        <span class="management-stat__label">Tin nhắn liên hệ</span>
+        <strong>{{ cau_hoi_count }}</strong>
+        <small>{{ cau_hoi_moi_count }} chưa xử lý</small>
+      </a>
+    {% endif %}
+  </section>
+
+  {% if not can_quan_ly_san_pham and not can_quan_ly_bai_viet and not can_xem_cau_hoi %}
+    <section class="management-empty">
+      <h2>Tài khoản chưa được cấp quyền nội dung</h2>
+      <p>Vui lòng liên hệ quản trị viên website để được cấp quyền quản lý sản phẩm hoặc bài viết.</p>
+    </section>
+  {% endif %}
+
+  <section class="management-quick-links">
+    <h2>Thao tác nhanh</h2>
+    <div>
+      {% if can_change_cover %}
+        <a class="management-button management-button--secondary" href="{% url 'catalog:quan_tri_anh_bia' %}">Thay đổi ảnh bìa</a>
+        <a class="management-button management-button--secondary" href="{% url 'catalog:quan_tri_thong_tin_cua_hang' %}">Cập nhật thông tin cửa hàng</a>
+      {% endif %}
+      {% if can_add_sanpham %}
+        <a class="management-button management-button--primary" href="{% url 'catalog:quan_tri_tao_san_pham' %}">+ Thêm sản phẩm</a>
+      {% endif %}
+      {% if can_add_baivietkythuat %}
+        <a class="management-button management-button--secondary" href="{% url 'catalog:quan_tri_tao_bai_viet' %}">+ Viết bài kỹ thuật</a>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

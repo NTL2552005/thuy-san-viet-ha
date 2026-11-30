@@ -1,0 +1,96 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title|default:"Quản trị" }} | Thủy sản Việt Hà</title>
+  <link rel="stylesheet" href="{% static 'css/management.css' %}">
+  <style>
+    .management-pagination {
+      width: 100%;
+      display: flex !important;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 32px auto 0;
+    }
+    .management-pagination a,
+    .management-pagination span {
+      box-sizing: border-box !important;
+      width: 44px !important;
+      min-width: 44px !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      display: inline-flex !important;
+      flex: 0 0 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #cbdbe1;
+      border-radius: 50% !important;
+      background: #ffffff;
+      color: #14364b;
+      font-weight: 700;
+      line-height: 44px;
+      text-align: center;
+      text-decoration: none;
+    }
+    .management-pagination [aria-current="page"] {
+      border: 2px solid #126a78;
+      background: #126a78;
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(18, 106, 120, 0.24);
+    }
+  </style>
+</head>
+<body class="management-page">
+  <div class="management-shell">
+    <aside class="management-sidebar">
+      <a class="management-brand" href="{% url 'catalog:quan_tri_tong_quan' %}">
+        <span class="management-brand__mark">VH</span>
+        <span><strong>Việt Hà</strong><small>QUẢN TRỊ WEBSITE</small></span>
+      </a>
+      <nav class="management-nav" aria-label="Điều hướng quản trị">
+        <a href="{% url 'catalog:quan_tri_tong_quan' %}">Tổng quan</a>
+        {% if can_change_cover %}
+          <a href="{% url 'catalog:quan_tri_anh_bia' %}">Ảnh bìa website</a>
+          <a href="{% url 'catalog:quan_tri_thong_tin_cua_hang' %}">Thông tin cửa hàng</a>
+        {% endif %}
+        {% if can_view_sanpham %}
+          <a href="{% url 'catalog:quan_tri_danh_sach_san_pham' %}">Sản phẩm</a>
+        {% endif %}
+        {% if can_view_baivietkythuat %}
+          <a href="{% url 'catalog:quan_tri_danh_sach_bai_viet' %}">Bài viết kỹ thuật</a>
+        {% endif %}
+        {% if can_view_cauhoilienhe %}
+          <a href="{% url 'catalog:quan_tri_hop_thu' %}">
+            Tin nhắn liên hệ
+            {% if new_inquiry_count %}<span class="management-nav__count">{{ new_inquiry_count }}</span>{% endif %}
+          </a>
+        {% endif %}
+        <a href="{% url 'catalog:trang_chu' %}" target="_blank" rel="noopener">Xem website</a>
+      </nav>
+      <form class="management-logout" method="post" action="{% url 'catalog:quan_tri_dang_xuat' %}">
+        {% csrf_token %}
+        <button type="submit">Đăng xuất</button>
+      </form>
+    </aside>
+    <main class="management-main">
+      <header class="management-topbar">
+        <div>
+          <p class="management-topbar__eyebrow">TRUNG TÂM QUẢN TRỊ</p>
+          <h1>{{ page_title|default:"Tổng quan" }}</h1>
+        </div>
+        <p class="management-user">{{ request.user.get_full_name|default:request.user.username }}</p>
+      </header>
+      {% if messages %}
+        <div class="management-messages" role="status">
+          {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>
